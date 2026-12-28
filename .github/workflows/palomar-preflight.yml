@@ -1,0 +1,22 @@
+name: Palomar full preflight for Erdos332
+
+on:
+  push:
+    branches:
+      - palomar-preflight
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    if: github.repository == 'YXY041209/Erdos332'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: YXY041209/Erdos332
+      commit: 'f85c4e6523f1951e18967731686d84c9b584fb89'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'pre332f85c4e'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
